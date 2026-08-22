@@ -1,5 +1,7 @@
 # ScratchForge
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **A from-scratch orchestrator-executor agent harness that forges deliverables.**
 
 ScratchForge runs as a command-line app, in the spirit of Claude Code, OpenCode, and
