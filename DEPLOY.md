@@ -67,12 +67,41 @@ Notes:
   There is no cross-goal memory yet (persistent context / resume is on the roadmap in
   `TODOs.md`); the loop only saves you from relaunching the process per goal.
 
+### Install as a global command
+
+`uv tool install` puts `scratchforge` (and the `forge` alias) on your PATH so you can run
+it from any directory without the `uv run` prefix, the way `claude` runs. The tool lives
+in an isolated environment under `~/.local/share/uv/tools/` (outside this folder, so
+iCloud cannot clobber it).
+
+```bash
+# From the ScratchForge/ directory. Build and install the global command:
+uv tool install .
+
+# Then, from anywhere:
+scratchforge --offline "your goal" --root .
+forge --root .
+
+# Recreate / update it after code changes (snapshot install, so this is required):
+uv tool install . --reinstall
+
+# Track live code changes instead of a snapshot (better while developing):
+uv tool install --editable . --reinstall
+
+# Manage it:
+uv tool list                    # show installed tools and their executables
+uv tool uninstall scratchforge  # remove the global command
+```
+
+If the command is not found after install, add the tool bin dir to your PATH with
+`uv tool update-shell` (then restart the shell).
+
 ### Tests
 
 ```bash
 uv run pytest -q                       # full suite (no credentials required)
 uv run pytest tests/test_bus.py -q     # a single file
-uv run pytest -k retry -q              # a single test by keyword
+uv run pytest -k retried -q            # a single test by keyword
 ```
 
 ## Environments

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.scratchforge_runs/
+.env
+.pytest_cache/
+.DS_Store
+dist/
+
+# drawio stale backup/recovery files
+.$*.drawio.bkp
+*.bkp

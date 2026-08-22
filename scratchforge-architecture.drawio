@@ -1,0 +1,196 @@
+<mxfile host="app.diagrams.net" agent="scratchforge" version="24.0.0" pages="2">
+  <diagram name="Architecture" id="scratchforge-arch">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1460" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" value="ScratchForge Architecture &#183; Orchestrator + Executors" style="text;html=1;align=center;verticalAlign=middle;fontSize=42;fontStyle=1;fontColor=#2c3e50;" vertex="1" parent="1">
+          <mxGeometry x="600" y="60" width="800" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="a_cli" value="&lt;b&gt;YOU &#183; CLI REPL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#5d3a7a&quot;&gt;cli.py &#183; parse flags, live status table&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#e8daef;strokeColor=#7d3c98;fontColor=#5d3a7a;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="770" y="170" width="460" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="a_orch" value="&lt;b&gt;ORCHESTRATOR &#183; main thread &#183; claude-opus-5&lt;/b&gt;&lt;br&gt;plan(goal) &#8594; briefs &#183; dispatch &#183; collect / retry &#183; synthesize&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#21618c&quot;&gt;capable brain: structured planning + adaptive thinking (Anthropic-native)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#d6eaf8;strokeColor=#2471a3;fontColor=#1b4f72;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="320" width="1120" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="a_bus" value="&lt;b&gt;BUS &#183; bus.py&lt;/b&gt;   two queues + worker-thread pool&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#616a6b&quot;&gt;task_queue (TaskBrief) down &#183; result_queue (TaskResult) up &#8212; the notification path&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#eaeded;strokeColor=#616a6b;fontColor=#2c3531;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="560" width="1120" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a_pool" value="EXECUTOR THREAD POOL &#183; 1..N &#183; claude-haiku-4-5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=5;fillColor=#f4f8fd;strokeColor=#aab7c4;dashed=0;verticalAlign=top;align=left;fontStyle=1;fontColor=#5d6d7e;fontSize=21;spacingLeft=18;spacingTop=14;" vertex="1" parent="1">
+          <mxGeometry x="440" y="770" width="1120" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="&lt;b&gt;Executor 1&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#6c3483&quot;&gt;scoped manual&lt;br&gt;tool loop&lt;br&gt;isolated context&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#e8daef;strokeColor=#7d3c98;fontColor=#5d3a7a;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="480" y="860" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="&lt;b&gt;Executor 2&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#6c3483&quot;&gt;scoped manual&lt;br&gt;tool loop&lt;br&gt;isolated context&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#e8daef;strokeColor=#7d3c98;fontColor=#5d3a7a;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="840" y="860" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="eN" value="&lt;b&gt;Executor N&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#6c3483&quot;&gt;scoped manual&lt;br&gt;tool loop&lt;br&gt;isolated context&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#e8daef;strokeColor=#7d3c98;fontColor=#5d3a7a;fontSize=22;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="860" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sm1" value="&lt;b&gt;Working Memory&lt;/b&gt;&lt;br&gt;memory.py &#183; events.jsonl&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#616a6b&quot;&gt;append-only JSONL, thread-safe&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#eaeded;strokeColor=#616a6b;fontColor=#2c3531;fontSize=21;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1110" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sm2" value="&lt;b&gt;Tool Registry&lt;/b&gt;&lt;br&gt;tools.py&lt;br&gt;list_dir &#183; read_file &#183; grep&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#9c640c&quot;&gt;schemas + dispatch&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fdebd0;strokeColor=#d68910;fontColor=#7e5109;fontSize=21;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="825" y="1110" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sm3" value="&lt;b&gt;Permission &amp;amp; Safety&lt;/b&gt;&lt;br&gt;read-only &#183; scope check&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#922b21&quot;&gt;path confinement to --root&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fadbd8;strokeColor=#c0392b;fontColor=#922b21;fontSize=21;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1110" width="350" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="a_note" value="&lt;b&gt;Model boundary&lt;/b&gt; (llm.py / executor.py, wired by factory.py): each tier is Anthropic-native OR OpenAI-compatible, chosen in config. Recommended hybrid = native brain + portable cheap hands." style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#fef9e7;strokeColor=#b7950b;fontColor=#7d6608;fontSize=20;align=center;verticalAlign=middle;spacing=10;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1300" width="1120" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="d1e1" value="goal" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.5;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=20;" edge="1" parent="1" source="a_cli" target="a_orch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.5;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=20;" edge="1" parent="1" source="a_orch" target="a_bus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1e3" value="task_queue &#183; TaskBrief" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.5;strokeColor=#2471a3;fontColor=#21618c;fontSize=20;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_bus" target="a_pool">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1e4" value="result_queue &#183; TaskResult (notify)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.5;strokeColor=#1e8449;fontColor=#1e8449;fontSize=20;exitX=0.65;exitY=0;exitDx=0;exitDy=0;entryX=0.65;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="a_pool" target="a_bus">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d1e5" value="read (scope + path checked)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=1.5;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=20;" edge="1" parent="1" source="a_pool" target="sm2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Run Loop" id="scratchforge-runloop">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2460" pageHeight="2450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" value="One Run &#183; Orchestrator loop + Executor tool loop" style="text;html=1;align=center;verticalAlign=middle;fontSize=42;fontStyle=1;fontColor=#2c3e50;" vertex="1" parent="1">
+          <mxGeometry x="830" y="140" width="800" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b_in" value="&lt;b&gt;INPUT&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:25px&quot;&gt;you give a goal (one-shot, or goal&amp;gt; REPL)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#e8daef;strokeColor=#7d3c98;fontColor=#5d3a7a;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="420" y="300" width="640" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="b_loop" value="ORCHESTRATOR &#183; main-thread loop (orchestrator.run)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=#eafaf1;strokeColor=#82c9a0;dashed=0;verticalAlign=top;align=left;fontStyle=1;fontColor=#1e8449;fontSize=31;spacingLeft=24;spacingTop=18;" vertex="1" parent="1">
+          <mxGeometry x="160" y="480" width="1160" height="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="b_plan" value="&lt;b&gt;1 &#183; PLAN&lt;/b&gt;   planner.plan(goal) &#8594; Plan&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#21618c&quot;&gt;Opus, structured output &#183; each brief stamped&lt;br&gt;DEFAULT_SCOPE = read-only, in code (least privilege)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#d6eaf8;strokeColor=#2471a3;fontColor=#1b4f72;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="560" width="680" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="b_disp" value="&lt;b&gt;2 &#183; DISPATCH&lt;/b&gt;   bus.dispatch(brief) for each&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#9c640c&quot;&gt;non-blocking: all briefs onto task_queue at once&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#fdebd0;strokeColor=#d68910;fontColor=#7e5109;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="800" width="680" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b_coll" value="&lt;b&gt;3 &#183; COLLECT&lt;/b&gt;   res = bus.next_result()  (blocks)&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#21618c&quot;&gt;woken by whichever executor finishes next&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#d6eaf8;strokeColor=#2471a3;fontColor=#1b4f72;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="1020" width="680" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="b_dec1" value="failed &amp;amp; attempt&lt;br&gt;&amp;lt; max_attempts ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fdebd0;strokeColor=#d68910;fontColor=#7e5109;fontSize=30;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1260" width="360" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b_retry" value="&lt;b&gt;RETRY&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:25px&quot;&gt;re-dispatch brief&lt;br&gt;(attempt + 1)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#fadbd8;strokeColor=#c0392b;fontColor=#922b21;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="230" y="1530" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b_rec" value="&lt;b&gt;record result&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:25px&quot;&gt;pending.discard(id)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d4efdf;strokeColor=#229954;fontColor=#196f3d;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="930" y="1530" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b_dec2" value="pending empty ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fdebd0;strokeColor=#d68910;fontColor=#7e5109;fontSize=30;align=center;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1720" width="360" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b_exec" value="EXECUTOR INNER LOOP &#183; executor.py (per worker, machine-paced)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=2;fillColor=#f5eef8;strokeColor=#bb8fce;dashed=0;verticalAlign=top;align=left;fontStyle=1;fontColor=#6c3483;fontSize=31;spacingLeft=24;spacingTop=18;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="700" width="800" height="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="b_ecall" value="&lt;b&gt;call model&lt;/b&gt; with scoped tools&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#21618c&quot;&gt;manual loop, max 8 iterations&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d6eaf8;strokeColor=#2471a3;fontColor=#1b4f72;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1580" y="780" width="640" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="b_edec" value="tool_use ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fdebd0;strokeColor=#d68910;fontColor=#7e5109;fontSize=30;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="990" width="360" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b_etools" value="&lt;b&gt;registry.dispatch(tool)&lt;/b&gt;&lt;br&gt;&#8226; list_dir&lt;br&gt;&#8226; read_file&lt;br&gt;&#8226; grep&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#922b21&quot;&gt;scope + path checked, output capped&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=6;fillColor=#fbfcfc;strokeColor=#2c3e50;fontColor=#2c3e50;fontSize=30;align=left;verticalAlign=middle;spacingLeft=32;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="1270" width="560" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="b_efinal" value="&lt;b&gt;final text&lt;/b&gt; &#8594; TaskResult(done)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#d5f5e3;strokeColor=#1e8449;fontColor=#186a3b;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1620" y="1670" width="560" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b_synth" value="&lt;b&gt;4 &#183; SYNTHESIZE&lt;/b&gt;   synthesizer.synthesize(goal, results)&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#21618c&quot;&gt;Opus reads all results &#8594; one grounded answer&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#d6eaf8;strokeColor=#2471a3;fontColor=#1b4f72;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="2030" width="680" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="b_after" value="&lt;b&gt;display answer &#183; persist run&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:25px;color:#616a6b&quot;&gt;.scratchforge_runs/&amp;lt;run&amp;gt;/events.jsonl&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#eaeded;strokeColor=#616a6b;fontColor=#2c3531;fontSize=32;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="400" y="2260" width="680" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_in" target="b_plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_plan" target="b_disp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_disp" target="b_coll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e4" value="task_queue &#183; brief" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#2471a3;fontColor=#21618c;fontSize=27;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_disp" target="b_ecall">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_coll" target="b_dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e6" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#c0392b;fontColor=#922b21;fontSize=28;fontStyle=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_dec1" target="b_retry">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e7" value="NO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#229954;fontColor=#196f3d;fontSize=28;fontStyle=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_dec1" target="b_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e8" value="re-dispatch &#8594; task_queue" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#c0392b;fontColor=#922b21;fontSize=27;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_retry" target="b_coll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="1605" />
+              <mxPoint x="195" y="1132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_rec" target="b_dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e10" value="NO &#183; still pending" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_dec2" target="b_coll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1285" y="1820" />
+              <mxPoint x="1285" y="1148" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2e11" value="YES &#183; all done" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#1e8449;fontColor=#186a3b;fontSize=28;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_dec2" target="b_synth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_ecall" target="b_edec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e13" value="YES &#183; call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#229954;fontColor=#196f3d;fontSize=28;fontStyle=1;" edge="1" parent="1" source="b_edec" target="b_etools">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2e14" value="NO &#183; text only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#c0392b;fontColor=#922b21;fontSize=28;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_edec" target="b_efinal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1560" y="1090" />
+              <mxPoint x="1560" y="1730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2e15" value="push tool_result &#8594; call again" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#c0392b;fontColor=#922b21;fontSize=27;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_etools" target="b_ecall">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2260" y="1420" />
+              <mxPoint x="2260" y="855" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2e16" value="result_queue &#183; notify" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#1e8449;fontColor=#186a3b;fontSize=27;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_efinal" target="b_coll">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="1730" />
+              <mxPoint x="1420" y="1076" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d2e17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;strokeWidth=2;strokeColor=#7f8c8d;fontColor=#5d6d7e;fontSize=27;" edge="1" parent="1" source="b_synth" target="b_after">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

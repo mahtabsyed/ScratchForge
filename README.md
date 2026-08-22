@@ -96,10 +96,15 @@ uv run scratchforge "your goal" --root .
 
 # Interactive: omit the goal for a continuous goal> prompt (short alias: forge).
 uv run scratchforge --offline --root .
+
+# Optional: install as a global command (run `scratchforge` from anywhere, like `claude`):
+uv tool install .
 ```
 
 `"your goal"` is what you want done; `--root .` is the folder the read-only tools may
 read, where `.` means the current directory (point it elsewhere with e.g. `--root ./docs`).
+After `uv tool install .` you can drop the `uv run` prefix; see `DEPLOY.md` for updating
+and removing the global command.
 
 See `DEPLOY.md` for all flags, interactive mode, and credentials.
 

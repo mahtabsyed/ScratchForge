@@ -41,19 +41,19 @@ The detailed view:
                          you (CLI REPL)
                               │ goal
                               ▼
-   ┌───────────────── MAIN THREAD: ORCHESTRATOR (claude-opus-5) ─────────────────┐
-   │  1. plan(goal) -> [BriefSpec, ...]         (capable model, structured output) │
+   ┌────────────────── MAIN THREAD: ORCHESTRATOR (claude-opus-5) ───────────────────┐
+   │  1. plan(goal) -> [BriefSpec, ...]   (capable model, structured output)        │
    │  2. wrap each as a scoped TaskBrief; put on task_queue                         │
    │  3. block on result_queue.get()  ◀── notifications arrive here                 │
    │  4. verify / retry failures / decide done; then synthesize one answer          │
-   └───────┬───────────────────────────────────────────────▲───────────────────────┘
-           │ task_queue (TaskBrief)                          │ result_queue (TaskResult)
-           ▼                                                 │
-   ┌──────────────── EXECUTOR THREAD POOL (1..N, claude-haiku-4-5) ─┴───────────────┐
-   │  each worker:  brief = task_queue.get()                                          │
-   │               run a manual model-tool loop with ONLY brief.scope tools           │
-   │               post TaskResult(status, output, evidence, cost) -> result_queue     │
-   └──────────────────────────────────────────────────────────────────────────────────┘
+   └───────┬───────────────────────────────────────────────────────────────▲────────┘
+           │ task_queue (TaskBrief)                                        │ result_queue (TaskResult)
+           ▼                                                               │
+   ┌───────┬──────── EXECUTOR THREAD POOL (1..N, claude-haiku-4-5) ────────┴────────┐
+   │  each worker:  brief = task_queue.get()                                        │
+   │               run a manual model-tool loop with ONLY brief.scope tools         │
+   │               post TaskResult(status, output, evidence, cost) -> result_queue  │
+   └────────────────────────────────────────────────────────────────────────────────┘
                               │ reads / writes
                               ▼
      working memory (events.jsonl) · tool registry · permission layer

@@ -73,7 +73,7 @@ which are reversible, so they sit in front of the reversibility gate.
   result-queue notification path, read-only tools with a permission layer, bounded
   retries, JSONL persistence, a live CLI status table, an offline mode, and full
   ScratchForge branding.
-- Verification: 9 unit tests pass without credentials; an offline end-to-end run
+- Verification: 12 unit tests pass without credentials; an offline end-to-end run
   plans briefs, runs them on executor threads, collects results, synthesizes an
   answer, and writes a full event log.
 - Known limitations (by design for v0): read-only research/synthesis only; the
